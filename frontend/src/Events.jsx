@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, money, when } from './api'
 import { canBook } from './rules'
 import EventForm from './EventForm'
@@ -40,6 +40,7 @@ export default function Events({ isAdmin }) {
   const [filters, setFilters] = useState({})
   const [editing, setEditing] = useState(null)
   const [message, setMessage] = useState('')
+  const latest = useRef(0)
 
   async function load() {
     const query = new URLSearchParams()
@@ -50,7 +51,11 @@ export default function Events({ isAdmin }) {
       else if (key === 'date_to') query.set(key, new Date(`${value}T23:59:59`).toISOString())
       else query.set(key, value)
     }
-    try { setEvents(await api(`/events/search?${query}`)) } catch (err) { setMessage(err.message) }
+    const request = ++latest.current
+    try {
+      const found = await api(`/events/search?${query}`)
+      if (request === latest.current) setEvents(found) // ignore stale replies
+    } catch (err) { setMessage(err.message) }
   }
   useEffect(() => { load() }, [filters])
 
@@ -63,6 +68,7 @@ export default function Events({ isAdmin }) {
 
   return (
     <>
+      <h2 className="mb-2 text-2xl">Search events</h2>
       <div className="mb-4 grid gap-2 sm:grid-cols-4">
         {[['name'], ['venue'], ['category'], ['min_price', 'number'], ['max_price', 'number'], ['date_from', 'date'], ['date_to', 'date']].map(([key, type = 'text']) => (
           <label key={key} className="capitalize">{key.replace('_', ' ')}

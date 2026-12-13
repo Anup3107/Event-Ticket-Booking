@@ -18,7 +18,7 @@ export default function Bookings() {
           <li key={b.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white p-4">
             <div>
               <h3 className="text-xl">{b.event.name}</h3>
-              <p>{when(b.event.starts_at)}. {b.tickets} tickets, {money(b.total_paise)}, {b.status}.</p>
+              <p>{when(b.event.starts_at)}. {b.tickets} {b.tickets === 1 ? 'ticket' : 'tickets'}, {money(b.total_paise)}, {b.status}.</p>
               <p className="text-sm">Booked {when(b.booked_at)}</p>
             </div>
             {canCancel(b) && <button onClick={() => cancel(b.id)}>Cancel booking</button>}
