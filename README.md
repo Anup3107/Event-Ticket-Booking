@@ -43,7 +43,3 @@ Set `JWT_SECRET` to keep logins valid across backend restarts.
 
 Results are in `TEST_REPORT.txt`.
 
-## My AI Usage
-- Tool: Claude (chat). Session history is in `prompts/`.
-- How: Claude wrote the backend, frontend, tests, this README and the commits' code. I ran the project, tested it by hand in the browser and shared errors and screenshots with Claude for help.
-- Reflection: TODO
