@@ -16,3 +16,7 @@ test('cancel only confirmed bookings before the start', () => {
   expect(canCancel({ status: 'cancelled', event: future }, now)).toBe(false)
   expect(canCancel({ status: 'confirmed', event: past }, now)).toBe(false)
 })
+
+test('no cancel when the event was deleted', () => {
+  expect(canCancel({ status: 'confirmed', event: { ...future, deleted: true } }, now)).toBe(false)
+})

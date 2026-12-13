@@ -38,3 +38,9 @@ def test_cannot_cancel_after_start(client, admin, user):
     bid = book(client, user, eid, 1).json()["id"]
     client.put(f"/api/events/{eid}", json=event(days=-1), headers=admin)
     assert client.post(f"/api/bookings/{bid}/cancel", headers=user).status_code == 409
+
+def test_booking_shows_that_its_event_was_deleted(client, admin, user):
+    eid = add(client, admin)
+    book(client, user, eid, 1)
+    client.delete(f"/api/events/{eid}", headers=admin)
+    assert client.get("/api/bookings/me", headers=user).json()[0]["event"]["deleted"] is True
