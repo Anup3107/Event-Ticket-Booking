@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@theme { --color-ink: #2a1538; --color-paper: #eeeaf4; --color-marigold: #ffb000;
+  --font-display: "Bricolage Grotesque", sans-serif; --font-sans: "Figtree", sans-serif; }
+body { @apply bg-paper text-ink font-sans; }
+input { @apply w-full rounded-md border border-ink/30 bg-white px-3 py-2; }
+button { @apply rounded-md bg-ink px-4 py-2 font-semibold text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed; }
+h1, h2, h3 { @apply font-display; }
