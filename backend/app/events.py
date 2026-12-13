@@ -27,6 +27,7 @@ class EventIn(BaseModel):
 class EventOut(EventIn):
     model_config = ConfigDict(from_attributes=True)
     id: int
+    deleted: bool = False
     starts_at: datetime
 
     @field_serializer("starts_at")
