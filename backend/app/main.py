@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI
 from sqlalchemy import create_engine, update
 from sqlalchemy.orm import sessionmaker
-from app import auth
+from app import auth, events
 from app.models import Base, User
 
 def create_app(db_url: str | None = None) -> FastAPI:
@@ -18,4 +18,5 @@ def create_app(db_url: str | None = None) -> FastAPI:
 
     app.state.make_admin = make_admin
     app.include_router(auth.router)
+    app.include_router(events.router)
     return app

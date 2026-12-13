@@ -15,3 +15,15 @@ class User(Base):
     email: Mapped[str] = mapped_column(unique=True)
     password_hash: Mapped[str]
     is_admin: Mapped[bool] = mapped_column(default=False)
+
+class Event(Base):
+    __tablename__ = "events"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(unique=True)
+    name: Mapped[str]
+    venue: Mapped[str]
+    category: Mapped[str]
+    starts_at: Mapped[datetime]
+    price_paise: Mapped[int]
+    seats: Mapped[int]
+    deleted: Mapped[bool] = mapped_column(default=False)
